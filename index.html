@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Công Bình Visual</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #070707;
+      color: white;
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 999;
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(12px);
+      padding: 18px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      color: #facc15;
+      font-size: 22px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    nav a {
+      margin-left: 24px;
+      font-size: 14px;
+      color: #e5e7eb;
+    }
+
+    nav a:hover {
+      color: #facc15;
+    }
+
+    .hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(rgba(0,0,0,0.68), rgba(0,0,0,0.88)),
+        url("banner.jpg");
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      padding: 120px 8% 70px;
+    }
+
+    .hero-content {
+      max-width: 780px;
+      animation: fadeUp 1.2s ease;
+    }
+
+    .hero img {
+      width: 155px;
+      height: 155px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid white;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: 66px;
+      line-height: 1.1;
+      margin-bottom: 15px;
+    }
+
+    .hero h1 span {
+      color: #facc15;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #d1d5db;
+      margin-bottom: 26px;
+    }
+
+    .buttons a,
+    .buttons button {
+      display: inline-block;
+      padding: 14px 24px;
+      margin: 6px;
+      border-radius: 999px;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-main {
+      background: #facc15;
+      color: #111827;
+    }
+
+    .btn-outline {
+      border: 1px solid #facc15;
+      color: #facc15;
+      background: transparent;
+    }
+
+    section {
+      padding: 90px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title h2 {
+      font-size: 42px;
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: #9ca3af;
+    }
+
+    .about,
+    .process,
+    .feedback {
+      background: #111111;
+    }
+
+    .about-box {
+      max-width: 950px;
+      margin: auto;
+      background: #1a1a1a;
+      padding: 35px;
+      border-radius: 24px;
+      border: 1px solid #2d2d2d;
+    }
+
+    .about-box p {
+      margin-bottom: 18px;
+      color: #e5e7eb;
+    }
+
+    .services-grid,
+    .price-grid,
+    .portfolio-grid,
+    .feedback-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .card {
+      background: #151515;
+      padding: 28px;
+      border-radius: 22px;
+      border: 1px solid #2d2d2d;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: #facc15;
+    }
+
+    .card h3 {
+      font-size: 24px;
+      margin-bottom: 12px;
+      color: #facc15;
+    }
+
+    .card p,
+    .card li {
+      color: #d1d5db;
+      font-size: 15px;
+    }
+
+    .card ul {
+      margin-top: 15px;
+      padding-left: 20px;
+    }
+
+    .price {
+      font-size: 28px;
+      color: white;
+      font-weight: bold;
+      margin: 15px 0;
+    }
+
+    .slider {
+      overflow: hidden;
+      border-radius: 26px;
+      border: 1px solid #2d2d2d;
+    }
+
+    .slider-track {
+      display: flex;
+      width: calc(320px * 8);
+      animation: slide 28s linear infinite;
+    }
+
+    .slider-track img {
+      width: 320px;
+      height: 230px;
+      object-fit: cover;
+      margin-right: 18px;
+      border-radius: 20px;
+    }
+
+    .portfolio-card {
+      height: 270px;
+      border-radius: 22px;
+      overflow: hidden;
+      position: relative;
+      background: #222;
+    }
+
+    .portfolio-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 0.4s;
+    }
+
+    .portfolio-card:hover img {
+      transform: scale(1.08);
+    }
+
+    .portfolio-card div {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      padding: 20px;
+      background: linear-gradient(transparent, rgba(0,0,0,0.95));
+      font-weight: bold;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 18px;
+    }
+
+    .step {
+      text-align: center;
+      background: #1a1a1a;
+      padding: 24px;
+      border-radius: 20px;
+      border: 1px solid #2d2d2d;
+    }
+
+    .step span {
+      display: inline-flex;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      background: #facc15;
+      color: #111827;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .contact {
+      text-align: center;
+    }
+
+    .contact-box {
+      max-width: 760px;
+      margin: auto;
+      background: #151515;
+      padding: 35px;
+      border-radius: 24px;
+      border: 1px solid #2d2d2d;
+    }
+
+    .contact-box p {
+      margin-bottom: 12px;
+      color: #e5e7eb;
+    }
+
+    .form {
+      margin-top: 28px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .form input,
+    .form textarea,
+    .form select {
+      width: 100%;
+      padding: 15px;
+      border-radius: 12px;
+      border: 1px solid #333;
+      background: #0b0b0b;
+      color: white;
+      font-size: 15px;
+    }
+
+    .form textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .floating {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .floating a {
+      background: #facc15;
+      color: #111827;
+      padding: 13px 18px;
+      border-radius: 999px;
+      font-weight: bold;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+      text-align: center;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: #050505;
+      color: #9ca3af;
+    }
+
+    @keyframes slide {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 900px) {
+      nav {
+        display: none;
+      }
+
+      .hero h1 {
+        font-size: 42px;
+      }
+
+      .services-grid,
+      .price-grid,
+      .portfolio-grid,
+      .feedback-grid,
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 70px 6%;
+      }
+
+      .floating {
+        right: 12px;
+        bottom: 12px;
+      }
+
+      .floating a {
+        font-size: 13px;
+        padding: 11px 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">CÔNG BÌNH VISUAL</div>
+
+    <nav>
+      <a href="#home">Trang chủ</a>
+      <a href="#about">Giới thiệu</a>
+      <a href="#services">Dịch vụ</a>
+      <a href="#price">Bảng giá</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#feedback">Feedback</a>
+      <a href="#contact">Liên hệ</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+
+      <img src="avatar.jpg" alt="Công Bình Visual">
+
+      <h1>
+        CÔNG BÌNH <span>VISUAL</span>
+      </h1>
+
+      <p>
+        Photographer • Filmmaker • Content Creator
+      </p>
+
+      <p>
+        Chúng tôi không chỉ tạo ra hình ảnh và video, mà còn kể lại câu chuyện của bạn bằng cảm xúc, ánh sáng và những khoảnh khắc chân thật nhất.
+      </p>
+
+      <div class="buttons">
+        <a href="#services" class="btn-main">Xem gói dịch vụ</a>
+        <a href="https://m.me/100054787161225" target="_blank" class="btn-outline">Nhắn Messenger</a>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="about" id="about">
+
+    <div class="section-title">
+      <h2>Giới thiệu</h2>
+      <p>About Công Bình Visual</p>
+    </div>
+
+    <div class="about-box">
+      <p>
+        🇻🇳 Xin chào, cảm ơn bạn đã liên hệ với Công Bình Visual. Nơi chất lượng dịch vụ và sự hài lòng của khách hàng luôn được đặt lên hàng đầu.
+      </p>
+
+      <p>
+        🇺🇸 Hello, thank you for contacting Công Bình Visual. Service quality and customer satisfaction are always our top priorities.
+      </p>
+
+      <p>
+        🇯🇵 こんにちは。Công Bình Visualへご連絡いただき、誠にありがとうございます。私たちは常にサービスの品質とお客様の満足を第一に考えています。
+      </p>
+    </div>
+
+  </section>
+
+  <section id="services">
+
+    <div class="section-title">
+      <h2>Gói dịch vụ</h2>
+      <p>Photography & Film Services</p>
+    </div>
+
+    <div class="services-grid">
+
+      <div class="card">
+        <h3>Chụp ảnh cá nhân</h3>
+        <p>Phù hợp làm avatar, profile, Facebook, Instagram, TikTok.</p>
+        <ul>
+          <li>Chụp 1 địa điểm</li>
+          <li>30 - 60 phút</li>
+          <li>10 ảnh chỉnh màu</li>
+          <li>Gửi file online</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Chụp sự kiện</h3>
+        <p>Phù hợp sinh nhật, tiệc, lễ cộng đồng, event nhỏ.</p>
+        <ul>
+          <li>Chụp từ 2 - 3 tiếng</li>
+          <li>Ảnh chỉnh màu cơ bản</li>
+          <li>Ghi lại khoảnh khắc chính</li>
+          <li>Bàn giao file online</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Wedding Film</h3>
+        <p>Quay/chụp lễ cưới, lễ thành hôn, lễ đính hôn.</p>
+        <ul>
+          <li>Video highlight cinematic</li>
+          <li>Ảnh chọn lọc chỉnh màu</li>
+          <li>Tư vấn concept</li>
+          <li>File chất lượng cao</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Video TikTok / Reels</h3>
+        <p>Phù hợp xây kênh cá nhân, thương hiệu, sản phẩm.</p>
+        <ul>
+          <li>Quay video ngắn</li>
+          <li>Dựng nhanh bắt trend</li>
+          <li>Phụ đề, nhạc, hiệu ứng</li>
+          <li>Tối ưu đăng mạng xã hội</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Video giới thiệu</h3>
+        <p>Phù hợp giới thiệu cá nhân, cửa hàng, dịch vụ.</p>
+        <ul>
+          <li>Kịch bản ngắn</li>
+          <li>Quay cinematic</li>
+          <li>Dựng video chuyên nghiệp</li>
+          <li>Có bản dọc/ngang</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Combo Photo + Video</h3>
+        <p>Gói tổng hợp cho sự kiện, cưới hỏi, profile thương hiệu.</p>
+        <ul>
+          <li>Chụp ảnh + quay video</li>
+          <li>Video recap</li>
+          <li>Ảnh chỉnh màu</li>
+          <li>Tiết kiệm hơn đặt riêng</li>
+        </ul>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="price">
+
+    <div class="section-title">
+      <h2>Bảng giá tham khảo</h2>
+      <p>Service Packages</p>
+    </div>
+
+    <div class="price-grid">
+
+      <div class="card">
+        <h3>Basic</h3>
+        <div class="price">Từ ¥8,000</div>
+        <p>Phù hợp chụp cá nhân, avatar, profile đơn giản.</p>
+        <ul>
+          <li>1 địa điểm</li>
+          <li>10 ảnh chỉnh màu</li>
+          <li>Gửi file online</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Standard</h3>
+        <div class="price">Từ ¥18,000</div>
+        <p>Phù hợp sự kiện nhỏ, sinh nhật, tiệc, video ngắn.</p>
+        <ul>
+          <li>2 - 3 giờ làm việc</li>
+          <li>Ảnh + video ngắn</li>
+          <li>Chỉnh màu cơ bản</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Premium</h3>
+        <div class="price">Liên hệ</div>
+        <p>Phù hợp cưới hỏi, sự kiện lớn, quay/chụp trọn gói.</p>
+        <ul>
+          <li>Photo + Video</li>
+          <li>Highlight cinematic</li>
+          <li>Tư vấn concept</li>
+        </ul>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="gallery">
+
+    <div class="section-title">
+      <p></p>
+    </div>
+
+    <div class="slider">
+      <div class="slider-track">
+        <img src="work1.jpg">
+        <img src="work2.jpg">
+        <img src="work3.jpg">
+        <img src="work4.jpg">
+        <img src="work1.jpg">
+        <img src="work2.jpg">
+        <img src="work3.jpg">
+        <img src="work4.jpg">
+      </div>
+    </div>
+
+  </section>
+
+  <section class="process">
+
+    <div class="section-title">
+      <h2>Quy trình làm việc</h2>
+      <p>Working Process</p>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <span>1</span>
+        <h3>Tư vấn</h3>
+        <p>Trao đổi nhu cầu.</p>
+      </div>
+
+      <div class="step">
+        <span>2</span>
+        <h3>Báo giá</h3>
+        <p>Chọn gói phù hợp.</p>
+      </div>
+
+      <div class="step">
+        <span>3</span>
+        <h3>Lên lịch</h3>
+        <p>Chốt ngày giờ.</p>
+      </div>
+
+      <div class="step">
+        <span>4</span>
+        <h3>Thực hiện</h3>
+        <p>Chụp/quay.</p>
+      </div>
+
+      <div class="step">
+        <span>5</span>
+        <h3>Bàn giao</h3>
+        <p>Gửi file online.</p>
+      </div>
+    </div>
+
+  </section>
+
+  <section id="portfolio">
+
+    <div class="section-title">
+      <h2>Portfolio</h2>
+      <p>Một số sản phẩm mẫu</p>
+    </div>
+
+    <div class="portfolio-grid">
+
+      <div class="portfolio-card">
+        <img src="work1.jpg" alt="">
+        <div>Portrait Photography</div>
+      </div>
+
+      <div class="portfolio-card">
+        <img src="work2.jpg" alt="">
+        <div>Wedding Film</div>
+      </div>
+
+      <div class="portfolio-card">
+        <img src="work3.jpg" alt="">
+        <div>Event Recap</div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="feedback" id="feedback">
+
+    <div class="section-title">
+      <h2>Feedback</h2>
+      <p>Cảm nhận của khách hàng</p>
+    </div>
+
+    <div class="feedback-grid">
+
+      <div class="card">
+        <h3>Khách hàng 01</h3>
+        <p>“Ảnh rất đẹp, màu chỉnh tự nhiên, làm việc nhiệt tình và đúng giờ.”</p>
+      </div>
+
+      <div class="card">
+        <h3>Khách hàng 02</h3>
+        <p>“Video có cảm xúc, giữ lại được những khoảnh khắc rất ý nghĩa.”</p>
+      </div>
+
+      <div class="card">
+        <h3>Khách hàng 03</h3>
+        <p>“Rất hài lòng với cách tư vấn và sản phẩm cuối cùng.”</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="contact" id="contact">
+
+    <div class="section-title">
+      <h2>Liên hệ đặt lịch</h2>
+      <p>Book your story with Công Bình Visual</p>
+    </div>
+
+    <div class="contact-box">
+      <p>📍 Japan</p>
+      <p>☎ 070-9177-8919</p>
+      <p>✉ congbinhvisual@gmail.com</p>
+      <p>🎬 Wedding • Event • Portrait • Social Content</p>
+
+      <div class="buttons" style="margin-top:25px;">
+        <a class="btn-main" href="https://m.me/100054787161225" target="_blank">Nhắn Messenger</a>
+        <a class="btn-outline" href="tel:07091778919">Gọi ngay</a>
+        <a class="btn-outline" href="mailto:congbinhvisual@gmail.com">Gửi Email</a>
+        <a class="btn-outline" href="https://www.facebook.com/profile.php?id=100054787161225" target="_blank">Facebook</a>
+      </div>
+
+      <form class="form" onsubmit="sendMessage(event)">
+        <input type="text" id="name" placeholder="Tên của bạn" required>
+
+        <input type="tel" id="phone" placeholder="Số điện thoại">
+
+        <select id="service">
+          <option>Chọn gói dịch vụ</option>
+          <option>Chụp ảnh cá nhân</option>
+          <option>Chụp sự kiện</option>
+          <option>Wedding Film</option>
+          <option>Video TikTok / Reels</option>
+          <option>Combo Photo + Video</option>
+        </select>
+
+        <textarea id="message" placeholder="Bạn muốn chụp/quay nội dung gì?" required></textarea>
+
+        <button class="btn-main" type="submit">
+          Gửi yêu cầu qua Messenger
+        </button>
+      </form>
+
+    </div>
+
+  </section>
+
+  <div class="floating">
+    <a href="https://m.me/100054787161225" target="_blank">💬 Messenger</a>
+    <a href="tel:07091778919">☎ Gọi</a>
+    <a href="mailto:congbinhvisual@gmail.com">✉ Email</a>
+  </div>
+
+  <footer>
+    © 2026 Công Bình Visual. Every Frame Tells A Story.
+  </footer>
+
+  <script>
+    function sendMessage(event) {
+      event.preventDefault();
+
+      const name = document.getElementById("name").value;
+      const phone = document.getElementById("phone").value;
+      const service = document.getElementById("service").value;
+      const message = document.getElementById("message").value;
+
+      const text =
+        "Xin chào Công Bình Visual,%0A%0A" +
+        "Tôi muốn đặt lịch tư vấn dịch vụ.%0A%0A" +
+        "Tên: " + name + "%0A" +
+        "Số điện thoại: " + phone + "%0A" +
+        "Dịch vụ quan tâm: " + service + "%0A" +
+        "Nội dung: " + message;
+
+      window.open("https://m.me/100054787161225?text=" + text, "_blank");
+    }
+  </script>
+
+</body>
+</html>
